@@ -1,9 +1,13 @@
 # Current work
 
-Completed: imported application source, images/fonts, players and endpoints; connected fresh Cloud tables; enabled username/password signup with optional email and immediate sign-in. No old account/profile data was imported. Build and focused account/UI checks passed.
+- Add public TMDB catalog and title/episode details matching Android tabs.
+- Update the uploaded dedicated Firestick source: default origin, catalog contract, embed playback and APK release workflow.
+- Run focused catalog checks and package the revised source.
 
-Waiting on user:
-- TMDB connection was declined; live search, title details, and mood catalog need it.
-- Administrator unlock needs an owner-supplied passkey in Project Settings → Secrets (ADMIN_PASSKEY).
-- Live signup, signed-in data writes, and third-party playback remain unchecked; test account creation was declined.
-- Publishing is not performed by this import.
+Blocked / waiting:
+- GitHub reports both connected accounts suspended; pushing chickneboinki/birchos-firestick and monitoring its release requires restored GitHub access.
+- ADMIN_PASSKEY needs the owner’s secure entry.
+- Publishing the catalog to the primary domain requires publication.
+- Live signup and physical Firestick playback remain unchecked; do not create test accounts.
+
+TMDB_API_KEY is saved. Imported web pages, accounts and Cloud data stay intact.
