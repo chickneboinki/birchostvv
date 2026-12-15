@@ -35,9 +35,9 @@ HTTP 200 with `Content-Type: application/json` and `Cache-Control: no-store`:
 
 ```json
 {
-  "versionCode": 3,
-  "versionName": "0.3.0",
-  "apkUrl": "https://github.com/chickneboinki/birchos-firestick/releases/download/v1.0.0/BirchOS-Firestick.apk?versionCode=3",
+  "versionCode": 4,
+  "versionName": "0.3.1",
+  "apkUrl": "https://github.com/chickneboinki/birchos-firestick/releases/download/v1.0.0/BirchOS-Firestick.apk?versionCode=4",
   "changelog": "Short release notes",
   "force": false
 }
