@@ -35,10 +35,10 @@ HTTP 200 with `Content-Type: application/json` and `Cache-Control: no-store`:
 
 ```json
 {
-  "versionCode": 4,
-  "versionName": "0.3.1",
-  "apkUrl": "https://github.com/chickneboinki/birchos-firestick/releases/download/v1.0.0/BirchOS-Firestick.apk?versionCode=4",
-  "changelog": "Short release notes",
+  "versionCode": 8,
+  "versionName": "0.3.5",
+  "apkUrl": "https://github.com/chickneboinki/birchos-firestick/releases/download/v1.0.0/BirchOS-Firestick.apk",
+  "changelog": "Focus navigation fixes (Settings + Live), Netflix-style transparent player controls, faster parallel stream resolve, source chips.",
   "force": false
 }
 ```
@@ -62,8 +62,8 @@ the current version is returned so an already-current app safely does nothing.
 Publish after changing the record or environment values to update the live endpoint.
 
 The fixed `v1.0.0` release tag is a download destination, not the Android version.
-When replacing this asset, increment the `versionCode` URL query too so cached
-redirects do not download the previous APK.
+When replacing this asset, bump only versionCode, versionName and changelog;
+keep apkUrl unchanged with no version query parameter.
 The APK workflow currently uses runner-generated debug signing. Seamless Android
 updates require the same signing key across releases; changing keys may require
 uninstalling the existing app first. Real-device installation remains a separate check.

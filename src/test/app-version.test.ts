@@ -10,9 +10,13 @@ const release = {
 describe("Public Android updater", () => {
   it("returns the current published version when no update is configured", () => {
     expect(getAppVersion({})).toEqual(currentAppRelease);
-    expect(getAppVersion({}).versionCode).toBe(4);
-    expect(getAppVersion({}).versionName).toBe("0.3.1");
-    expect(getAppVersion({}).apkUrl).toContain(".apk?versionCode=4");
+    expect(getAppVersion({})).toEqual({
+      versionCode: 8,
+      versionName: "0.3.5",
+      apkUrl: "https://github.com/chickneboinki/birchos-firestick/releases/download/v1.0.0/BirchOS-Firestick.apk",
+      changelog: "Focus navigation fixes (Settings + Live), Netflix-style transparent player controls, faster parallel stream resolve, source chips.",
+      force: false,
+    });
   });
   it("returns configured release fields with an integer code", () => {
     expect(getAppVersion({ ...release, BIRCHOS_APP_CHANGELOG: "Critical playback fix" })).toEqual({
