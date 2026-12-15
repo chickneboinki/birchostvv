@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "archive",
+    "outcome": "import",
+    "status": "in_progress",
+    "next_action": "Import source without old configuration"
+  },
+  {
+    "capability": "schema",
+    "source": "archive SQL",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Apply schema to fresh Cloud"
+  },
+  {
+    "capability": "records",
+    "source": "no record export",
+    "outcome": "fresh start",
+    "status": "accepted",
+    "next_action": "Do not import old profile data"
+  },
+  {
+    "capability": "auth identities",
+    "source": "user request",
+    "outcome": "fresh accounts",
+    "status": "in_progress",
+    "next_action": "Username/password with optional email"
+  },
+  {
+    "capability": "authorization",
+    "source": "source policies",
+    "outcome": "migrate",
+    "status": "in_progress",
+    "next_action": "Apply owner and member access policies"
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "archive media",
+    "outcome": "import",
+    "status": "in_progress",
+    "next_action": "Publish bundled media assets"
+  },
+  {
+    "capability": "external providers",
+    "source": "TMDB and media services",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Connect existing credentials"
+  },
+  {
+    "capability": "public endpoints",
+    "source": "source routes",
+    "outcome": "preserve",
+    "status": "in_progress",
+    "next_action": "Import endpoints"
+  },
+  {
+    "capability": "callbacks",
+    "source": "none detected",
+    "outcome": "none",
+    "status": "accepted",
+    "next_action": ""
+  },
+  {
+    "capability": "webhooks",
+    "source": "none detected",
+    "outcome": "none",
+    "status": "accepted",
+    "next_action": ""
+  },
+  {
+    "capability": "schedules",
+    "source": "none detected",
+    "outcome": "none",
+    "status": "accepted",
+    "next_action": ""
+  },
+  {
+    "capability": "secrets",
+    "source": "not exported",
+    "outcome": "configure",
+    "status": "pending",
+    "next_action": "Request service keys securely"
+  },
+  {
+    "capability": "cutover",
+    "source": "unpublished",
+    "outcome": "publish later",
+    "status": "pending",
+    "next_action": "Publish app after import"
+  },
+  {
+    "capability": "verification",
+    "source": "source tests",
+    "outcome": "focused checks",
+    "status": "pending",
+    "next_action": "Check accounts and one database write"
+  }
+]
