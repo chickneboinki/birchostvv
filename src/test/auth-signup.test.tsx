@@ -12,7 +12,7 @@ vi.mock('@/integrations/lovable/index', () => ({ lovable: { auth: {} } }));
 vi.mock('@tanstack/react-router', () => ({ createFileRoute: () => (options: unknown) => ({ options }), useNavigate: () => vi.fn() }));
 import { Route } from '@/routes/auth';
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
-it('creates an account with a real email and an optional existing username', async () => {
+it('creates a username account with optional contact email', async () => {
   const Component = Route.options.component;
   if (!Component) throw new Error('Missing auth page');
   render(<Component />);
@@ -21,7 +21,7 @@ it('creates an account with a real email and an optional existing username', asy
   fireEvent.change(screen.getByPlaceholderText('Email (optional)'), { target: { value: 'viewer@example.com' } });
   fireEvent.change(screen.getByPlaceholderText('Password'), { target: { value: 'test-password-123' } });
   fireEvent.click(screen.getByRole('button', { name: 'Sign up' }));
-  await waitFor(() => expect(auth.signUp).toHaveBeenCalledWith({ email: 'qais@users.birchos.app', password: 'test-password-123', options: { data: { username: 'qais', contact_email: 'viewer@example.com' } } }));
+  await waitFor(() => expect(auth.signUp).toHaveBeenCalledWith({ email: 'qais@users.birchos.app', password: 'test-password-123', options: { emailRedirectTo: window.location.origin, data: { username: 'qais', contact_email: 'viewer@example.com' } } }));
 });
 it('signs in with a username', async () => {
   const Component = Route.options.component;
@@ -31,4 +31,17 @@ it('signs in with a username', async () => {
   fireEvent.change(screen.getByPlaceholderText('Password'), { target: { value: 'test-password-123' } });
   fireEvent.click(screen.getByRole('button', { name: /^Sign in$/ }));
   await waitFor(() => expect(auth.signInWithPassword).toHaveBeenCalledWith({ email: 'qais@users.birchos.app', password: 'test-password-123' }));
+});
+it('creates an account with just username and password, without email', async () => {
+  const Component = Route.options.component;
+  if (!Component) throw new Error('Missing auth page');
+  render(<Component />);
+  fireEvent.click(screen.getByRole('button', { name: 'Create an account' }));
+  fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'FreshViewer' } });
+  fireEvent.change(screen.getByPlaceholderText('Password'), { target: { value: 'test-password-123' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Sign up' }));
+  await waitFor(() => expect(auth.signUp).toHaveBeenCalledWith({
+    email: 'freshviewer@users.birchos.app', password: 'test-password-123',
+    options: { emailRedirectTo: window.location.origin, data: { username: 'freshviewer' } },
+  }));
 });

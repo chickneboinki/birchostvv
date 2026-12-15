@@ -30,9 +30,9 @@ function AuthPage() {
       const login = accountLogin(handle, false);
       if (mode === "up") {
         const contact = email.trim();
-        const { data, error } = await supabase.auth.signUp({ email: login, password, options: { data: { username: handle, ...(contact ? { contact_email: contact } : {}) } } });
+        const { data, error } = await supabase.auth.signUp({ email: login, password, options: { emailRedirectTo: window.location.origin, data: { username: handle, ...(contact ? { contact_email: contact } : {}) } } });
         if (error) setMsg(error.message.includes("registered") ? "That username is taken." : error.message);
-        else if (!data.session) setMsg("Account created. Please sign in.");
+        else if (!data.session) setMsg("Check your email to confirm your account before signing in.");
         else navigate({ to: "/", replace: true });
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: login, password });
@@ -51,7 +51,7 @@ function AuthPage() {
         <form onSubmit={submit} className="mt-6 space-y-3">
           <input required autoComplete="username" aria-label="Username" placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} className="w-full rounded-md border border-border bg-background px-4 py-3 text-sm" />
           {mode === "up" && <input type="email" autoComplete="email" aria-label="Email (optional)" placeholder="Email (optional)" value={email} onChange={e => setEmail(e.target.value)} className="w-full rounded-md border border-border bg-background px-4 py-3 text-sm" />}
-          <input type="password" required minLength={6} autoComplete={mode === "up" ? "new-password" : "current-password"} placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
+          <input type="password" aria-label="Password" required minLength={6} autoComplete={mode === "up" ? "new-password" : "current-password"} placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm" />
           {msg && <p className="text-sm text-accent">{msg}</p>}
           <Button disabled={busy} className="w-full rounded-xl bg-foreground text-background py-3 font-bold disabled:opacity-60">{mode === "in" ? "Sign in" : "Sign up"}</Button>
         </form>

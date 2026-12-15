@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported app
+- Preserve the imported BirchOS TV pages, players, and provider paths; imports must not overwrite Cloud-generated configuration or identity modules.
+- Use the generated Cloud client and owner-scoped policies for persisted account and watch-party data.
+- Keep the same normalized username credential mapping in signup and sign-in; optional contact email is not a login credential.
+- Keep imported media as asset pointers and reference their returned URLs; the favicon remains a real public file.
