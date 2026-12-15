@@ -10,7 +10,8 @@ export interface AppVersion {
 export const currentAppRelease: AppVersion = {
   versionCode: 3,
   versionName: "0.3.0",
-  apkUrl: "https://github.com/chickneboinki/birchos-firestick/releases/download/v1.0.0/BirchOS-Firestick.apk",
+  // Version query avoids stale redirects after replacing the fixed release asset.
+  apkUrl: "https://github.com/chickneboinki/birchos-firestick/releases/download/v1.0.0/BirchOS-Firestick.apk?versionCode=3",
   changelog: "In-app updater, improved episode controls, Continue Watching, search, and live TV guide fixes.",
   force: false,
 };

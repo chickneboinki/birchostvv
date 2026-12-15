@@ -1,15 +1,9 @@
 # Current work
 
-- Add and verify public Android updater JSON with safe environment overrides.
-- Push uploaded Firestick v6 source and verify GitHub Actions APK release.
-- Verify APK version and direct unauthenticated download before advertising build 3.
+Completed: public updater endpoint with safe environment overrides, documented response contract, six focused tests, HTTP 200 JSON check and compilation. Uploaded v6 Android source pushed to chickneboinki/birchos-firestick main through the new workspace connection. GitHub Actions run 49467661136 passed and uploaded the fixed release asset. A plain unauthenticated HTTPS download with version query verified the APK manifest reports versionCode 3 / versionName 0.3.0; the query avoids cached redirects to the previous APK.
 
-Completed: public TMDB catalog, movie/TV details and selected-season episodes; live Home/Movies/Anime/detail checks, four focused tests and compilation passed. Revised standalone Firestick source is packaged in Files with direct launch, catalog integration, embed playback and fixed release workflow.
+Waiting on user action:
+- Publish the website to activate /api/public/app/version on the Firestick service domain.
+- Seamless future Android installation needs a stable signing key; uploaded workflow uses runner-generated debug signing. Real Firestick playback and installation remain unchecked.
 
-Blocked / waiting:
-- GitHub reports both connected accounts suspended; pushing chickneboinki/birchos-firestick and monitoring its release requires restored GitHub access.
-- Android APK compilation and endpoint-policy tests require Android SDK/Gradle or a successful GitHub Actions run; physical Firestick playback/remote behavior is unchecked.
-- Publishing the catalog to the primary domain requires publication.
-- Live signup and physical Firestick playback remain unchecked; do not create test accounts.
-
-TMDB_API_KEY and ADMIN_PASSKEY are saved securely. Imported web pages, accounts and Cloud data stay intact.
+Imported web pages, accounts and Cloud data stay intact. Do not create test accounts.

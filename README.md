@@ -27,3 +27,43 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Firestick updater release metadata
+
+The native app reads unauthenticated `GET /api/public/app/version`. It returns
+HTTP 200 with `Content-Type: application/json` and `Cache-Control: no-store`:
+
+```json
+{
+  "versionCode": 3,
+  "versionName": "0.3.0",
+  "apkUrl": "https://github.com/chickneboinki/birchos-firestick/releases/download/v1.0.0/BirchOS-Firestick.apk?versionCode=3",
+  "changelog": "Short release notes",
+  "force": false
+}
+```
+
+The default release record is `currentAppRelease` in
+`src/lib/app-version.server.ts`. Update it only after the APK has been built,
+uploaded and its Android version verified. Alternatively set these server
+environment values in Project Settings → Secrets:
+
+- `BIRCHOS_APP_VERSION_CODE`: positive Android integer versionCode, not versionName.
+- `BIRCHOS_APP_VERSION_NAME`: displayed release version.
+- `BIRCHOS_APP_APK_URL`: publicly downloadable HTTPS URL whose path ends in `.apk`.
+- `BIRCHOS_APP_CHANGELOG`: optional short notes (empty string hides them).
+- `BIRCHOS_APP_FORCE_UPDATE`: optional `true` for critical fixes only; defaults to false.
+
+Set the first three together. Invalid or incomplete release overrides fall back
+to the verified default record, still returning 200 JSON. URL syntax validation
+cannot prove a remote server serves an APK: verify a plain unauthenticated GET
+and the actual Android version before setting the values. With no newer release,
+the current version is returned so an already-current app safely does nothing.
+Publish after changing the record or environment values to update the live endpoint.
+
+The fixed `v1.0.0` release tag is a download destination, not the Android version.
+When replacing this asset, increment the `versionCode` URL query too so cached
+redirects do not download the previous APK.
+The APK workflow currently uses runner-generated debug signing. Seamless Android
+updates require the same signing key across releases; changing keys may require
+uninstalling the existing app first. Real-device installation remains a separate check.

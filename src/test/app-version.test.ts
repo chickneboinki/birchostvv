@@ -11,6 +11,7 @@ describe("Public Android updater", () => {
   it("returns the current published version when no update is configured", () => {
     expect(getAppVersion({})).toEqual(currentAppRelease);
     expect(getAppVersion({}).versionCode).toBe(3);
+    expect(getAppVersion({}).apkUrl).toContain(".apk?versionCode=3");
   });
   it("returns configured release fields with an integer code", () => {
     expect(getAppVersion({ ...release, BIRCHOS_APP_CHANGELOG: "Critical playback fix" })).toEqual({
