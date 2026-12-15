@@ -37,6 +37,7 @@ import { Route as PartyIdRouteImport } from './routes/party_.$id'
 import { Route as TvIdRouteImport } from './routes/tv_.$id'
 import { Route as WatchIdRouteImport } from './routes/watch_.$id'
 import { Route as Watch1280115RouteImport } from './routes/watch_.1280115'
+import { Route as ApiPublicCatalogRouteImport } from './routes/api/public/catalog'
 import { Route as ApiPublicSportsFeedRouteImport } from './routes/api/public/sports-feed'
 import { Route as WatchTvIdRouteImport } from './routes/watch_.tv.$id'
 import { Route as AuthenticatedWatchSportsIdRouteImport } from './routes/_authenticated/watch_.sports.$id'
@@ -182,6 +183,11 @@ const Watch1280115Route = Watch1280115RouteImport.update({
   path: '/watch/1280115',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCatalogRoute = ApiPublicCatalogRouteImport.update({
+  id: '/api/public/catalog',
+  path: '/api/public/catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSportsFeedRoute = ApiPublicSportsFeedRouteImport.update({
   id: '/api/public/sports-feed',
   path: '/api/public/sports-feed',
@@ -237,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/tv/$id': typeof TvIdRoute
   '/watch/$id': typeof WatchIdRouteWithChildren
   '/watch/1280115': typeof Watch1280115Route
+  '/api/public/catalog': typeof ApiPublicCatalogRoute
   '/api/public/sports-feed': typeof ApiPublicSportsFeedRoute
   '/watch/tv/$id': typeof WatchTvIdRoute
   '/watch/sports/$id': typeof AuthenticatedWatchSportsIdRoute
@@ -271,6 +278,7 @@ export interface FileRoutesByTo {
   '/tv/$id': typeof TvIdRoute
   '/watch/$id': typeof WatchIdRouteWithChildren
   '/watch/1280115': typeof Watch1280115Route
+  '/api/public/catalog': typeof ApiPublicCatalogRoute
   '/api/public/sports-feed': typeof ApiPublicSportsFeedRoute
   '/watch/tv/$id': typeof WatchTvIdRoute
   '/watch/sports/$id': typeof AuthenticatedWatchSportsIdRoute
@@ -307,6 +315,7 @@ export interface FileRoutesById {
   '/tv_/$id': typeof TvIdRoute
   '/watch_/$id': typeof WatchIdRouteWithChildren
   '/watch_/1280115': typeof Watch1280115Route
+  '/api/public/catalog': typeof ApiPublicCatalogRoute
   '/api/public/sports-feed': typeof ApiPublicSportsFeedRoute
   '/watch_/tv/$id': typeof WatchTvIdRoute
   '/_authenticated/watch_/sports/$id': typeof AuthenticatedWatchSportsIdRoute
@@ -343,6 +352,7 @@ export interface FileRouteTypes {
     | '/tv/$id'
     | '/watch/$id'
     | '/watch/1280115'
+    | '/api/public/catalog'
     | '/api/public/sports-feed'
     | '/watch/tv/$id'
     | '/watch/sports/$id'
@@ -377,6 +387,7 @@ export interface FileRouteTypes {
     | '/tv/$id'
     | '/watch/$id'
     | '/watch/1280115'
+    | '/api/public/catalog'
     | '/api/public/sports-feed'
     | '/watch/tv/$id'
     | '/watch/sports/$id'
@@ -412,6 +423,7 @@ export interface FileRouteTypes {
     | '/tv_/$id'
     | '/watch_/$id'
     | '/watch_/1280115'
+    | '/api/public/catalog'
     | '/api/public/sports-feed'
     | '/watch_/tv/$id'
     | '/_authenticated/watch_/sports/$id'
@@ -447,6 +459,7 @@ export interface RootRouteChildren {
   TvIdRoute: typeof TvIdRoute
   WatchIdRoute: typeof WatchIdRouteWithChildren
   Watch1280115Route: typeof Watch1280115Route
+  ApiPublicCatalogRoute: typeof ApiPublicCatalogRoute
   ApiPublicSportsFeedRoute: typeof ApiPublicSportsFeedRoute
   WatchTvIdRoute: typeof WatchTvIdRoute
   ApiPublicTvResourceRoute: typeof ApiPublicTvResourceRoute
@@ -650,6 +663,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Watch1280115RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/catalog': {
+      id: '/api/public/catalog'
+      path: '/api/public/catalog'
+      fullPath: '/api/public/catalog'
+      preLoaderRoute: typeof ApiPublicCatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/sports-feed': {
       id: '/api/public/sports-feed'
       path: '/api/public/sports-feed'
@@ -740,6 +760,7 @@ const rootRouteChildren: RootRouteChildren = {
   TvIdRoute: TvIdRoute,
   WatchIdRoute: WatchIdRouteWithChildren,
   Watch1280115Route: Watch1280115Route,
+  ApiPublicCatalogRoute: ApiPublicCatalogRoute,
   ApiPublicSportsFeedRoute: ApiPublicSportsFeedRoute,
   WatchTvIdRoute: WatchTvIdRoute,
   ApiPublicTvResourceRoute: ApiPublicTvResourceRoute,
