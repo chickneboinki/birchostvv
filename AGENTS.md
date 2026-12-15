@@ -43,3 +43,4 @@ use the editor.
 - Keep updater release metadata in app-version.server.ts with validated atomic environment overrides; advertise only a verified released APK so version codes and downloads stay aligned.
 
 - The dedicated Android VOD player resolves bounded direct provider sources for native playback, tries alternate streams on failure, then exposes embed fallback; web-player defaults stay unchanged for Android-only requests.
+- The Android repository signs release builds only with permanent GitHub Actions signing secrets and verifies the APK certificate; never regenerate the key or fall back to debug signing, so subsequent installations remain compatible.
