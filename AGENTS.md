@@ -41,3 +41,5 @@ use the editor.
 - Fetch episodes for one selected season per detail request to keep payloads and provider requests bounded.
 - The Android client remains a dedicated source deliverable, not a second app embedded in the web project.
 - Keep updater release metadata in app-version.server.ts with validated atomic environment overrides; advertise only a verified released APK so version codes and downloads stay aligned.
+
+- The dedicated Android VOD player resolves bounded direct provider sources for native playback, tries alternate streams on failure, then exposes embed fallback; web-player defaults stay unchanged for Android-only requests.
