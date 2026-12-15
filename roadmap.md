@@ -1,5 +1,9 @@
 # Current work
 
+- Add and verify public Android updater JSON with safe environment overrides.
+- Push uploaded Firestick v6 source and verify GitHub Actions APK release.
+- Verify APK version and direct unauthenticated download before advertising build 3.
+
 Completed: public TMDB catalog, movie/TV details and selected-season episodes; live Home/Movies/Anime/detail checks, four focused tests and compilation passed. Revised standalone Firestick source is packaged in Files with direct launch, catalog integration, embed playback and fixed release workflow.
 
 Blocked / waiting:
