@@ -3,15 +3,15 @@
     "capability": "code",
     "source": "archive",
     "outcome": "import",
-    "status": "in_progress",
-    "next_action": "Import source without old configuration"
+    "status": "verified",
+    "next_action": ""
   },
   {
     "capability": "schema",
     "source": "archive SQL",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Apply schema to fresh Cloud"
+    "status": "verified",
+    "next_action": ""
   },
   {
     "capability": "records",
@@ -24,36 +24,36 @@
     "capability": "auth identities",
     "source": "user request",
     "outcome": "fresh accounts",
-    "status": "in_progress",
-    "next_action": "Username/password with optional email"
+    "status": "configured",
+    "next_action": "Real signup and sign-in check skipped by user; settings enabled and focused account tests passed"
   },
   {
     "capability": "authorization",
     "source": "source policies",
     "outcome": "migrate",
-    "status": "in_progress",
-    "next_action": "Apply owner and member access policies"
+    "status": "configured",
+    "next_action": "Signed-in isolation check skipped by user"
   },
   {
     "capability": "uploaded file bytes",
     "source": "archive media",
     "outcome": "import",
-    "status": "in_progress",
-    "next_action": "Publish bundled media assets"
+    "status": "verified",
+    "next_action": ""
   },
   {
     "capability": "external providers",
     "source": "TMDB and media services",
     "outcome": "preserve",
     "status": "pending",
-    "next_action": "Connect existing credentials"
+    "next_action": "TMDB connection declined; live search/details and mood catalog require credentials. Third-party playback remains unverified."
   },
   {
     "capability": "public endpoints",
     "source": "source routes",
     "outcome": "preserve",
-    "status": "in_progress",
-    "next_action": "Import endpoints"
+    "status": "imported",
+    "next_action": "External endpoint and media playback verification not performed"
   },
   {
     "capability": "callbacks",
@@ -81,7 +81,7 @@
     "source": "not exported",
     "outcome": "configure",
     "status": "pending",
-    "next_action": "Request service keys securely"
+    "next_action": "MEDIA_GRANT_SECRET configured; TMDB connection declined and ADMIN_PASSKEY not supplied"
   },
   {
     "capability": "cutover",
@@ -94,7 +94,7 @@
     "capability": "verification",
     "source": "source tests",
     "outcome": "focused checks",
-    "status": "pending",
-    "next_action": "Check accounts and one database write"
+    "status": "partial",
+    "next_action": "Build OK, six account tests passed, home and account screens opened; signed-in Cloud write check declined"
   }
 ]
