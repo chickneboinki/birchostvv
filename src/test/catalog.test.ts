@@ -8,7 +8,7 @@ describe("Public Firestick catalog", () => {
   it("returns bounded Home rows and correctly identifies TV titles", async () => {
     tmdb.mockResolvedValue({ results: Array.from({ length: 30 }, (_, i) => ({ id: i + 1, name: "Series", media_type: "tv", poster_path: "/poster.jpg" })) });
     const page = await catalog(new URLSearchParams("section=home&limit=5"));
-    expect(page.rows).toHaveLength(3); expect(page.rows[0].items).toHaveLength(5);
+    expect(page.rows).toHaveLength(3); expect(page.rows?.[0]?.items).toHaveLength(5);
     expect(page.hero).toMatchObject({ type: "series", media_type: "tv", poster: "https://image.tmdb.org/t/p/w500/poster.jpg" });
   });
   it("uses Japanese animation discovery for Anime", async () => {

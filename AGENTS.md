@@ -34,3 +34,9 @@ use the editor.
 - Use the generated Cloud client and owner-scoped policies for persisted account and watch-party data.
 - Keep the same normalized username credential mapping in signup and sign-in; optional contact email is not a login credential.
 - Keep imported media as asset pointers and reference their returned URLs; the favicon remains a real public file.
+
+## Public Firestick catalog
+- Share TMDB access through tmdb-request.server.ts; server functions and public routes call the helper directly to avoid nested RPC failures.
+- The catalog exposes bounded public metadata only, with validated parameters and HTTP caching; never include account data or TMDB credentials.
+- Fetch episodes for one selected season per detail request to keep payloads and provider requests bounded.
+- The Android client remains a dedicated source deliverable, not a second app embedded in the web project.
